@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สมุดเทรด IQ Option</title>
+<meta name="theme-color" content="#1e3a8a">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="สมุดเทรด">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="claude:search" content="สมุดบันทึกการเทรด (Trading Journal) ภาษาไทยสำหรับนักเทรด IQ Option ใช้บนมือถือ มีปฏิทินข่าว บันทึกออเดอร์ เช็คลิสต์ก่อนเทรด กราฟวงกลมอัตราชนะ สถิติ Win Rate, Risk Reward และการวิเคราะห์จุดอ่อน">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--tx:#1b2333;--mu:#6b7488;--bd:#e3e7ef;--win:#16a34a;--loss:#dc2626;--news:#d97706;--acc:#2563eb;--pur:#7c3aed;--winb:#dcfce7;--lossb:#fee2e2;--newsb:#fef3c7;--accb:#dbeafe;--purb:#ede9fe;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#1a2132;--tx:#e8ecf5;--mu:#98a2b8;--bd:#2a3350;--win:#4ade80;--loss:#f87171;--news:#fbbf24;--acc:#60a5fa;--pur:#a78bfa;--winb:#12351f;--lossb:#3d1818;--newsb:#3b2d0c;--accb:#14284a;--purb:#2a1f4d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#1a2132;--tx:#e8ecf5;--mu:#98a2b8;--bd:#2a3350;--win:#4ade80;--loss:#f87171;--news:#fbbf24;--acc:#60a5fa;--pur:#a78bfa;--winb:#12351f;--lossb:#3d1818;--newsb:#3b2d0c;--accb:#14284a;--purb:#2a1f4d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai","Sarabun",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;padding-bottom:84px}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px}
+header{background:linear-gradient(135deg,#1e3a8a,#7c3aed);color:#fff;padding:14px 14px 12px;border-radius:0 0 18px 18px}
+header h1{margin:0;font-size:19px}header p{margin:2px 0 0;font-size:12px;opacity:.85}
+.warn{background:var(--lossb);color:var(--loss);border:1px solid var(--loss);border-radius:12px;padding:8px 11px;margin:10px 0;font-size:12.5px;font-weight:600}
+.alert{background:var(--newsb);color:var(--news);border:1px solid var(--news);border-radius:12px;padding:9px 11px;margin:10px 0;font-size:13.5px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0}
+h2{font-size:16px;margin:14px 0 6px}h3{font-size:14px;margin:0 0 8px}
+label{display:block;font-size:12.5px;color:var(--mu);margin:9px 0 3px;font-weight:600}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:15px}
+textarea{min-height:64px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 12px;font-weight:700}
+.btn{background:var(--acc);color:#fff;width:100%;margin-top:12px;padding:13px;font-size:16px}
+.sm{padding:6px 10px;font-size:12.5px;background:var(--accb);color:var(--acc)}
+.seg{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.seg button{flex:1;background:var(--card);color:var(--mu);border:1px solid var(--bd);padding:8px 6px;font-size:13px}
+.seg button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.dir button.call.on{background:var(--win);border-color:var(--win)}.dir button.put.on{background:var(--loss);border-color:var(--loss)}
+.res button.w.on{background:var(--win);border-color:var(--win)}.res button.l.on{background:var(--loss);border-color:var(--loss)}
+.emo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.emo button{background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:8px 2px;font-size:13px}
+.emo button.on{background:var(--purb);border-color:var(--pur);color:var(--pur)}
+.chk label{display:flex;align-items:center;gap:10px;color:var(--tx);font-size:14.5px;margin:0;padding:9px 4px;border-bottom:1px dashed var(--bd);font-weight:500}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--win)}
+.badge{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;font-weight:700;margin-right:4px}
+.b-win{background:var(--winb);color:var(--win)}.b-loss{background:var(--lossb);color:var(--loss)}.b-news{background:var(--newsb);color:var(--news)}.b-acc{background:var(--accb);color:var(--acc)}.b-pur{background:var(--purb);color:var(--pur)}
+.planbox{padding:9px;border-radius:10px;text-align:center;font-weight:700;margin-top:8px}
+.tr{border-left:5px solid var(--bd)}.tr.win{border-left-color:var(--win)}.tr.loss{border-left-color:var(--loss)}
+.tr .top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pl{font-weight:800;font-size:16px}.pos{color:var(--win)}.neg{color:var(--loss)}
+.mu{color:var(--mu);font-size:12.5px}
+.thumb{width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:22px}.kpi span{font-size:12px;color:var(--mu)}
+.pie{width:150px;height:150px;border-radius:50%;margin:6px auto;display:flex;align-items:center;justify-content:center}
+.pie div{width:92px;height:92px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.pie small{font-size:11px;color:var(--mu);font-weight:500}
+.legend{display:flex;justify-content:center;gap:16px;font-size:13px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.ins{padding:9px 10px;border-radius:10px;margin:7px 0;font-size:13.5px;background:var(--newsb);border-left:4px solid var(--news)}
+.ins.ok{background:var(--winb);border-color:var(--win)}.ins.bad{background:var(--lossb);border-color:var(--loss)}
+.gh{display:flex;justify-content:space-between;align-items:center;margin:16px 0 4px;font-weight:700}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+nav button{flex:1;background:none;color:var(--mu);font-size:11.5px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav button i{font-style:normal;font-size:20px}nav button.on{color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#111;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;display:none;z-index:40}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50}#ov img{max-width:96%;max-height:92%}
+.imp-high{border-left:5px solid var(--loss)}.imp-med{border-left:5px solid var(--news)}.imp-low{border-left:5px solid var(--acc)}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding:0"><h1>📒 สมุดเทรด IQ Option</h1><p>บันทึก • วิเคราะห์ • พัฒนาวินัยการเทรด</p><button id="inst" onclick="instClick()" style="margin-top:8px;background:#ffffff30;color:#fff;padding:6px 12px;font-size:12.5px">📲 เพิ่มลงหน้าจอหลัก</button><div id="insth" style="display:none;margin-top:8px;font-size:12.5px;background:#ffffff25;border-radius:10px;padding:8px">Android (Chrome): แตะเมนู ⋮ มุมขวาบน → เพิ่มลงหน้าจอหลัก (หรือ ติดตั้งแอป) → เพิ่ม<br>iPhone (Safari): แตะปุ่มแชร์ → เพิ่มไปยังหน้าจอโฮม<br>ควรทำจากหน้าลิงก์ที่เผยแพร่ ไม่ใช่ไฟล์ที่ดาวน์โหลดมาเปิดในเครื่อง</div></div></header>
+<div class="wrap">
+<div class="warn">⚠️ นี่เป็นเพียงสมุดบันทึกและระบบประเมินวินัยเท่านั้น ไม่ได้รับประกันกำไร การเทรดมีความเสี่ยงสูงมากครับ ❤️</div>
+<div id="banner"></div>
+<main id="app"></main>
+</div>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<div id="ov" onclick="this.style.display='none'"><img id="ovi" alt="กราฟ"></div>
+<script>
+var EMO={calm:'😌 สงบ',confident:'😀 มั่นใจ',anxious:'😰 กังวล',angry:'😡 โมโห',greed:'🤑 โลภ',tired:'😴 เหนื่อย'};
+var CHK=[['trend','เทรนด์ตรงกับทิศทางที่เข้า'],['zone','ราคาถึงโซนแนวรับ/แนวต้าน'],['candle','รอเทียนปิดเสร็จก่อนเข้า'],['news','ตรวจสอบปฏิทินข่าวแล้ว'],['emotion','อารมณ์สงบ ไม่เทรดแก้มือ'],['money','ลงทุนไม่เกินที่กำหนดไว้ (เช่น ≤ 5% ของพอร์ต)']];
+var T=[],N=[],S={tab:'news',per:'all',grp:'day'},F={dir:'CALL',res:'win',emo:'calm',chk:{},img:'',touched:false},seeded=false;
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(){try{localStorage.setItem('tj_t',JSON.stringify(T));localStorage.setItem('tj_n',JSON.stringify(N));localStorage.setItem('tj_s','1')}catch(e){toast('บันทึกไม่ได้ (พื้นที่เต็ม?) ลองลดรูปภาพ')}}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},2200)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function p2(n){return(n<10?'0':'')+n}
+function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes())}
+function ago(n,h,m){var d=new Date();d.setDate(d.getDate()-n);d.setHours(h,m,0,0);return iso(d)}
+function fd(s){return new Date(s).toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'2-digit'})}
+function ft(s){return s.slice(11,16)+' น.'}
+function money(v){return(v>=0?'+':'−')+'$'+Math.abs(v).toFixed(2)}
+function seed(){
+  var nw=[[8,20,30,'ดอกเบี้ย Fed (FOMC)','USD','high'],[6,9,0,'ECB แถลงนโยบาย','EUR','med'],[4,19,30,'CPI สหรัฐ','USD','high'],[3,9,30,'ตัวเลขว่างงานสหราชอาณาจักร','GBP','med']];
+  nw.forEach(function(x,i){N.push({id:'dn'+i,demo:1,ts:ago(x[0],x[1],x[2]),name:x[3],cur:x[4],imp:x[5]})});
+  var d=new Date(Date.now()+45*60000);N.push({id:'dn9',demo:1,ts:iso(d),name:'ยอดค้าปลีกสหรัฐ',cur:'USD',imp:'high'});
+  var tr=[[9,10,5,'EUR/USD','CALL',10,'win','calm','','เทรนด์ขึ้นชัด เด้งโซนแนวรับ'],[9,14,20,'GBP/USD','PUT',10,'win','calm','','ชนแนวต้านแล้วเทียนกลับตัว'],[8,20,35,'USD/JPY','CALL',20,'loss','greed','news,emotion','เห็นราคาวิ่งเลยเข้าตามตอนข่าวออก'],[8,20,50,'USD/JPY','PUT',40,'loss','angry','candle,emotion,trend,money','เทรดแก้มือ เพิ่มเงินเป็น 2 เท่า'],[6,9,15,'EUR/USD','PUT',10,'win','confident','','ราคาเบรกลง รอเทียนปิดแล้วเข้า'],[6,15,0,'AUD/USD','CALL',10,'loss','calm','zone','ราคายังไม่ถึงโซน แต่รีบเข้า'],[5,11,10,'EUR/USD','CALL',10,'win','calm','','ตามเทรนด์ ย่อตัวที่ EMA'],[4,19,32,'GBP/USD','CALL',20,'loss','anxious','news,candle','เข้าก่อนเทียนปิด ขณะมีข่าว CPI'],[3,10,0,'EUR/JPY','PUT',10,'win','confident','','แนวต้านเดิม สัญญาณชัด'],[2,13,40,'EUR/USD','PUT',10,'win','calm','','ตามแผน'],[2,22,10,'USD/JPY','CALL',20,'loss','tired','trend,emotion','เหนื่อยแต่ฝืนเทรด'],[1,9,30,'EUR/USD','CALL',10,'win','calm','','ตามแผน'],[1,16,5,'GBP/USD','PUT',10,'loss','calm','','ตามแผนแต่โดนสวน']];
+  tr.forEach(function(x,i){var c={};CHK.forEach(function(k){c[k[0]]=x[8].split(',').indexOf(k[0])<0});T.push({id:'dt'+i,demo:1,ts:ago(x[0],x[1],x[2]),pair:x[3],dir:x[4],amt:x[5],res:x[6],pl:x[6]=='win'?+(x[5]*.85).toFixed(2):-x[5],reason:x[9],emo:x[7],chk:c,plan:x[8]==='',img:''})});
+}
+function init(){var s=ld('tj_s',null);if(s){T=ld('tj_t',[]);N=ld('tj_n',[])}else{seed();sv()}}
+function planOK(c){return CHK.every(function(k){return c[k[0]]})}
+function nearNews(t){var x=new Date(t.ts).getTime();return N.filter(function(n){return n.imp!=='low'&&Math.abs(new Date(n.ts).getTime()-x)<=3600000})[0]}
+function mon(s){var d=new Date(s);var w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return iso(d).slice(0,10)}
+function inPer(t){var n=new Date(),d=new Date(t.ts);if(S.per=='all')return true;if(S.per=='day')return iso(n).slice(0,10)==t.ts.slice(0,10);if(S.per=='week')return mon(iso(n))==mon(t.ts);return iso(n).slice(0,7)==t.ts.slice(0,7)}
+function stats(L){var w=L.filter(function(t){return t.res=='win'}),l=L.filter(function(t){return t.res=='loss'});var gw=w.reduce(function(a,t){return a+t.pl},0),gl=l.reduce(function(a,t){return a+Math.abs(t.pl)},0);var aw=w.length?gw/w.length:0,al=l.length?gl/l.length:0;
+ return{n:L.length,w:w.length,l:l.length,wr:L.length?w.length/L.length*100:0,net:gw-gl,aw:aw,al:al,rr:al?aw/al:0,plan:L.filter(function(t){return t.plan}).length}}
+function banner(){var now=Date.now(),b='';var up=N.filter(function(n){var d=new Date(n.ts).getTime()-now;return n.imp!=='low'&&d>-1800000&&d<4*3600000}).sort(function(a,b){return new Date(a.ts)-new Date(b.ts)})[0];
+ if(up){var m=Math.round((new Date(up.ts).getTime()-now)/60000);b='<div class="alert">🚨 ข่าวสำคัญ: '+esc(up.name)+' ('+up.cur+') เวลา '+ft(up.ts)+(m>0?' — อีก '+m+' นาที':' — กำลังออก/เพิ่งออก')+'<br><span style="font-weight:400">ตลาดอาจผันผวนสูง ควรหยุดเทรดช่วงนี้</span></div>'}
+ document.getElementById('banner').innerHTML=b}
+function nav(){var t=[['news','📅','ข่าว'],['add','✍️','บันทึก'],['hist','📖','ประวัติ'],['stat','📊','สถิติ']];document.getElementById('nav').innerHTML=t.map(function(x){return'<button class="'+(S.tab==x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('')}
+function go(t){S.tab=t;render();window.scrollTo(0,0)}
+function render(){nav();banner();var a=document.getElementById('app');a.innerHTML={news:vNews,add:vAdd,hist:vHist,stat:vStat}[S.tab]()}
+/* ---------- ข่าว ---------- */
+function vNews(){var s=N.slice().sort(function(a,b){return new Date(b.ts)-new Date(a.ts)});var now=Date.now();
+ var h='<h2>📅 ปฏิทินข่าวเศรษฐกิจ</h2><div class="card mu">แอปนี้ดึงข่าวสดจากอินเทอร์เน็ตโดยตรงไม่ได้ ให้ดูเวลาข่าวจากเว็บปฏิทิน แล้วเพิ่มลงที่นี่ (ข่าวที่ติดป้าย <span class="badge b-acc">ตัวอย่าง</span> เป็นข้อมูลสาธิต) <br><a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">เปิดปฏิทิน Forex Factory ↗</a></div>';
+ h+='<div class="card"><h3>➕ เพิ่มข่าว</h3><label>วัน-เวลา</label><input type="datetime-local" id="nts" value="'+iso(new Date())+'"><label>ชื่อข่าว</label><input id="nname" placeholder="เช่น NFP, CPI, ดอกเบี้ย Fed"><div class="row"><div><label>สกุลเงิน</label><input id="ncur" placeholder="USD"></div><div><label>ความสำคัญ</label><select id="nimp"><option value="high">🔴 สูง</option><option value="med">🟠 กลาง</option><option value="low">🔵 ต่ำ</option></select></div></div><button class="btn" onclick="addNews()">บันทึกข่าว</button></div>';
+ h+='<h2>รายการข่าว</h2>';if(!s.length)h+='<div class="card mu">ยังไม่มีข่าว</div>';
+ s.forEach(function(n){var up=new Date(n.ts).getTime()>now;h+='<div class="card imp-'+n.imp+'"><div class="top" style="display:flex;justify-content:space-between"><b>'+esc(n.name)+'</b><span class="badge '+(n.imp=='high'?'b-loss':n.imp=='med'?'b-news':'b-acc')+'">'+(n.imp=='high'?'สูง':n.imp=='med'?'กลาง':'ต่ำ')+'</span></div><div class="mu">'+fd(n.ts)+' '+ft(n.ts)+' • '+esc(n.cur)+(up?' • <b style="color:var(--news)">ยังไม่ถึงเวลา</b>':'')+(n.demo?' <span class="badge b-acc">ตัวอย่าง</span>':'')+'</div><button class="sm" style="margin-top:6px;background:var(--lossb);color:var(--loss)" onclick="delNews(\''+n.id+'\')">ลบ</button></div>'});
+ return h}
+function addNews(){var n=document.getElementById('nname').value.trim(),ts=document.getElementById('nts').value;if(!n||!ts){toast('กรอกชื่อข่าวและเวลาก่อน');return}N.push({id:'n'+Date.now(),ts:ts,name:n,cur:(document.getElementById('ncur').value||'-').toUpperCase(),imp:document.getElementById('nimp').value});sv();toast('เพิ่มข่าวแล้ว');render()}
+function delNews(id){N=N.filter(function(n){return n.id!=id});sv();render()}
+/* ---------- บันทึก ---------- */
+function vAdd(){
+ var h='<h2>✍️ บันทึกออเดอร์</h2><div class="card"><h3>✅ เช็คลิสต์ก่อนเข้าเทรด</h3><div class="chk">'+CHK.map(function(k){return'<label><input type="checkbox" '+(F.chk[k[0]]?'checked':'')+' onchange="F.chk[\''+k[0]+'\']=this.checked;plan()">'+k[1]+'</label>'}).join('')+'</div><div id="plan"></div></div>';
+ h+='<div class="card"><h3>📝 ข้อมูลออเดอร์</h3><label>วัน-เวลาที่เทรด</label><input type="datetime-local" id="fts" value="'+iso(new Date())+'" onchange="chkNews()"><div id="fnews"></div>';
+ h+='<label>คู่สินทรัพย์ / คู่เงิน</label><input id="fpair" list="pl" placeholder="เช่น EUR/USD"><datalist id="pl"><option>EUR/USD<option>GBP/USD<option>USD/JPY<option>AUD/USD<option>EUR/JPY<option>USD/CAD<option>BTC/USD<option>XAU/USD</datalist>';
+ h+='<label>ทิศทาง</label><div class="seg dir"><button class="call '+(F.dir=='CALL'?'on':'')+'" onclick="F.dir=\'CALL\';sync()">▲ CALL (ขึ้น)</button><button class="put '+(F.dir=='PUT'?'on':'')+'" onclick="F.dir=\'PUT\';sync()">▼ PUT (ลง)</button></div>';
+ h+='<label>จำนวนเงินที่ลงทุน ($)</label><input id="famt" type="number" inputmode="decimal" min="0" step="0.01" oninput="autoPl()">';
+ h+='<label>ผลลัพธ์</label><div class="seg res"><button class="w '+(F.res=='win'?'on':'')+'" onclick="F.res=\'win\';sync();autoPl()">🏆 ชนะ</button><button class="l '+(F.res=='loss'?'on':'')+'" onclick="F.res=\'loss\';sync();autoPl()">💥 ขาดทุน</button></div>';
+ h+='<label>จำนวนกำไร / ขาดทุน ($) <span class="mu">(ใส่ตัวเลขบวกเสมอ)</span></label><input id="fpl" type="number" inputmode="decimal" min="0" step="0.01" oninput="F.touched=true">';
+ h+='<label>เหตุผลที่ตัดสินใจเข้าเทรด</label><textarea id="freason" placeholder="เห็นสัญญาณอะไร ทำไมถึงเข้า"></textarea>';
+ h+='<label>อารมณ์ขณะเทรด</label><div class="emo">'+Object.keys(EMO).map(function(k){return'<button class="'+(F.emo==k?'on':'')+'" onclick="F.emo=\''+k+'\';sync()">'+EMO[k]+'</button>'}).join('')+'</div>';
+ h+='<label>📷 รูปหน้าจอกราฟ</label><input type="file" id="fimg" accept="image/*" onchange="pickImg(this)"><div id="prev">'+(F.img?'<img class="thumb" src="'+F.img+'" alt="">':'')+'</div>';
+ h+='<button class="btn" onclick="saveTrade()">💾 บันทึกออเดอร์</button></div>';
+ setTimeout(function(){plan();chkNews()},0);return h}
+function sync(){var v={};['fts','fpair','famt','fpl','freason'].forEach(function(i){v[i]=document.getElementById(i).value});render();for(var i in v)document.getElementById(i).value=v[i];plan();chkNews()}
+function plan(){var e=document.getElementById('plan');if(!e)return;var ok=planOK(F.chk),c=CHK.filter(function(k){return!F.chk[k[0]]}).length;e.innerHTML='<div class="planbox" style="background:var(--'+(ok?'winb':'lossb')+');color:var(--'+(ok?'win':'loss')+')">'+(ok?'✅ ทำตามแผนครบทุกข้อ':'🚫 จะบันทึกเป็น "ฝ่าฝืนกฎ" (ขาด '+c+' ข้อ)')+'</div>'}
+function chkNews(){var e=document.getElementById('fnews'),ts=document.getElementById('fts');if(!e||!ts||!ts.value)return;var n=nearNews({ts:ts.value});e.innerHTML=n?'<div class="alert" style="margin:8px 0 0">📰 ใกล้ข่าว: '+esc(n.name)+' ('+ft(n.ts)+') — ช่วงนี้ผันผวนสูง</div>':''}
+function autoPl(){if(F.touched)return;var a=parseFloat(document.getElementById('famt').value)||0;document.getElementById('fpl').value=a?(F.res=='win'?(a*.85).toFixed(2):a.toFixed(2)):''}
+function pickImg(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);F.img=c.toDataURL('image/jpeg',.6);document.getElementById('prev').innerHTML='<img class="thumb" src="'+F.img+'" alt="">'};im.src=r.result};r.readAsDataURL(f)}
+function saveTrade(){var g=function(i){return document.getElementById(i).value},pair=g('fpair').trim().toUpperCase(),amt=parseFloat(g('famt')),pl=parseFloat(g('fpl'));
+ if(!g('fts')||!pair||!(amt>0)||isNaN(pl)){toast('กรอก วันเวลา คู่เงิน จำนวนเงิน และกำไร/ขาดทุน ให้ครบ');return}
+ var c={};CHK.forEach(function(k){c[k[0]]=!!F.chk[k[0]]});
+ T.push({id:'t'+Date.now(),ts:g('fts'),pair:pair,dir:F.dir,amt:amt,res:F.res,pl:F.res=='win'?Math.abs(pl):-Math.abs(pl),reason:g('freason'),emo:F.emo,chk:c,plan:planOK(c),img:F.img});
+ sv();F={dir:'CALL',res:'win',emo:'calm',chk:{},img:'',touched:false};toast('บันทึกออเดอร์แล้ว ✔');S.tab='hist';render()}
+/* ---------- ประวัติ ---------- */
+function gkey(t){return S.grp=='day'?t.ts.slice(0,10):S.grp=='week'?mon(t.ts):t.ts.slice(0,7)}
+function glabel(k){if(S.grp=='day')return fd(k+'T00:00');if(S.grp=='week')return'สัปดาห์เริ่ม '+fd(k+'T00:00');return new Date(k+'-01T00:00').toLocaleDateString('th-TH',{month:'long',year:'numeric'})}
+function vHist(){var h='<h2>📖 ประวัติการเทรด</h2><div class="seg">'+[['day','รายวัน'],['week','รายสัปดาห์'],['month','รายเดือน']].map(function(x){return'<button class="'+(S.grp==x[0]?'on':'')+'" onclick="S.grp=\''+x[0]+'\';render()">'+x[1]+'</button>'}).join('')+'</div>';
+ if(!T.length)return h+'<div class="card mu">ยังไม่มีออเดอร์ ไปที่แท็บ "บันทึก" เพื่อเริ่มต้น</div>';
+ var gs={};T.slice().sort(function(a,b){return a.ts<b.ts?1:-1}).forEach(function(t){(gs[gkey(t)]=gs[gkey(t)]||[]).push(t)});
+ Object.keys(gs).sort().reverse().forEach(function(k){var L=gs[k],s=stats(L);h+='<div class="gh"><span>'+glabel(k)+'</span><span class="pl '+(s.net>=0?'pos':'neg')+'">'+money(s.net)+'</span></div><div class="mu">'+s.n+' ออเดอร์ • ชนะ '+s.w+' / แพ้ '+s.l+' • Win Rate '+s.wr.toFixed(0)+'%</div>';
+  if(S.grp=='day'){N.filter(function(n){return n.ts.slice(0,10)==k}).forEach(function(n){h+='<div class="alert" style="margin:6px 0;font-weight:500;font-size:12.5px">📰 '+ft(n.ts)+' '+esc(n.name)+' ('+n.cur+') ความสำคัญ'+(n.imp=='high'?'สูง':n.imp=='med'?'กลาง':'ต่ำ')+'</div>'})}
+  L.forEach(function(t){var nn=nearNews(t);h+='<div class="card tr '+t.res+'"><div class="top"><div><b>'+esc(t.pair)+'</b> <span class="badge '+(t.dir=='CALL'?'b-win':'b-loss')+'">'+(t.dir=='CALL'?'▲ CALL':'▼ PUT')+'</span></div><span class="pl '+(t.pl>=0?'pos':'neg')+'">'+money(t.pl)+'</span></div><div class="mu">'+fd(t.ts)+' '+ft(t.ts)+' • ลงทุน $'+t.amt+'</div><div style="margin:5px 0"><span class="badge '+(t.plan?'b-win':'b-loss')+'">'+(t.plan?'✅ ตามแผน':'🚫 ฝ่าฝืนกฎ')+'</span>'+(nn?'<span class="badge b-news">📰 ใกล้ข่าว</span>':'')+'<span class="badge b-pur">'+(EMO[t.emo]||'')+'</span>'+(t.rev?'<span class="badge b-loss">⛔ ใจร้อน</span>':'')+'</div>'+(t.reason?'<div style="font-size:13.5px">'+esc(t.reason)+'</div>':'')+(!t.plan?'<div class="mu">ข้อที่พลาด: '+CHK.filter(function(c){return!t.chk[c[0]]}).map(function(c){return c[1]}).join(', ')+'</div>':'')+indLine(t)+(t.img?'<img class="thumb" src="'+t.img+'" alt="กราฟ" onclick="zoom(this.src)">':'')+'<button class="sm" style="margin-top:6px;background:var(--lossb);color:var(--loss)" onclick="delT(\''+t.id+'\')">ลบ</button></div>'})});
+ return h}
+function zoom(s){document.getElementById('ovi').src=s;document.getElementById('ov').style.display='flex'}
+function delT(id){T=T.filter(function(t){return t.id!=id});sv();render()}
+/* ---------- สถิติ ---------- */
+function vStat(){var L=T.filter(inPer),s=stats(L);
+ var h='<h2>📊 สถิติและการวิเคราะห์</h2><div class="seg">'+[['day','วันนี้'],['week','สัปดาห์นี้'],['month','เดือนนี้'],['all','ทั้งหมด']].map(function(x){return'<button class="'+(S.per==x[0]?'on':'')+'" onclick="S.per=\''+x[0]+'\';render()">'+x[1]+'</button>'}).join('')+'</div>';
+ if(!s.n)return h+'<div class="card mu">ยังไม่มีข้อมูลในช่วงนี้</div>'+demoBtn();
+ var deg=s.w/s.n*360;
+ h+='<div class="card"><h3>อัตราชนะ / แพ้</h3><div class="pie" style="background:conic-gradient(var(--win) 0 '+deg+'deg,var(--loss) '+deg+'deg 360deg)"><div>'+s.wr.toFixed(0)+'%<small>Win Rate</small></div></div><div class="legend"><span><i class="dot" style="background:var(--win)"></i>ชนะ '+s.w+'</span><span><i class="dot" style="background:var(--loss)"></i>แพ้ '+s.l+'</span></div></div>';
+ h+='<div class="grid"><div class="kpi"><b>'+s.n+'</b><span>ออเดอร์ทั้งหมด</span></div><div class="kpi"><b class="'+(s.net>=0?'pos':'neg')+'">'+money(s.net)+'</b><span>กำไร/ขาดทุนสุทธิ</span></div><div class="kpi"><b class="pos">'+s.plan+'</b><span>✅ ทำตามแผน</span></div><div class="kpi"><b class="neg">'+(s.n-s.plan)+'</b><span>🚫 ฝ่าฝืนกฎ</span></div><div class="kpi"><b>'+s.wr.toFixed(1)+'%</b><span>Win Rate</span></div><div class="kpi"><b>1 : '+s.rr.toFixed(2)+'</b><span>Risk Reward (เฉลี่ยกำไร ÷ เฉลี่ยขาดทุน)</span></div></div>';
+ if(s.rr)h+='<div class="card mu">กำไรเฉลี่ย $'+s.aw.toFixed(2)+' • ขาดทุนเฉลี่ย $'+s.al.toFixed(2)+'<br>ด้วย Risk Reward นี้ Win Rate ที่ต้องมีเพื่อเสมอตัว ≈ <b>'+(100/(1+s.rr)).toFixed(1)+'%</b> '+(s.wr>=100/(1+s.rr)?'<span class="badge b-win">ผ่านเกณฑ์</span>':'<span class="badge b-loss">ต่ำกว่าเกณฑ์</span>')+'</div>';
+ h+='<h2>🔍 วิเคราะห์จุดอ่อน</h2>'+insights(L)+'<div class="mu" style="margin-top:8px">* การวิเคราะห์อ้างอิงจากข้อมูลที่คุณบันทึกเท่านั้น ใช้เป็นแนวทางพัฒนาวินัย ไม่ใช่คำแนะนำการลงทุน</div>'+demoBtn();
+ return h}
+function demoBtn(){return T.some(function(t){return t.demo})||N.some(function(n){return n.demo})?'<button class="btn" style="background:var(--lossb);color:var(--loss)" onclick="clearDemo()">🧹 ล้างข้อมูลตัวอย่างทั้งหมด</button>':''}
+function clearDemo(){T=T.filter(function(t){return!t.demo});N=N.filter(function(n){return!n.demo});sv();toast('ล้างข้อมูลตัวอย่างแล้ว');render()}
+function wr(L){return L.length?L.filter(function(t){return t.res=='win'}).length/L.length*100:0}
+function insights(L){var o=[],add=function(c,t){o.push('<div class="ins '+c+'">'+t+'</div>')};
+ var pl=L.filter(function(t){return t.plan}),vi=L.filter(function(t){return!t.plan});
+ if(pl.length&&vi.length){var a=wr(pl),b=wr(vi);add(a>b?'bad':'',' 📋 <b>วินัย:</b> ทำตามแผน Win Rate '+a.toFixed(0)+'% เทียบกับฝ่าฝืนกฎ '+b.toFixed(0)+'% (ผลต่าง '+(a-b).toFixed(0)+' จุด)'+(a>b?' → ปรับปรุง: ถ้าเช็คลิสต์ไม่ครบ ให้งดเข้าเทรดออเดอร์นั้น':''))}
+ else if(vi.length&&!pl.length)add('bad','📋 ทุกออเดอร์ในช่วงนี้ฝ่าฝืนกฎ ลองตั้งเป้าให้เช็คลิสต์ครบก่อนกดเข้าทุกครั้ง');
+ var nn=L.filter(nearNews),nf=L.filter(function(t){return!nearNews(t)});
+ if(nn.length)add(nn.length&&wr(nn)<wr(nf)?'bad':'','📰 <b>ช่วงข่าว:</b> เทรดใกล้ข่าว '+nn.length+' ครั้ง Win Rate '+wr(nn).toFixed(0)+'%'+(nf.length?' เทียบกับช่วงไม่มีข่าว '+wr(nf).toFixed(0)+'%':'')+(wr(nn)<wr(nf)?' → ผลแย่ลงเมื่อมีข่าว ควรหยุดเทรดก่อน-หลังข่าวสำคัญ ±1 ชม.':''));
+ var em={};L.forEach(function(t){(em[t.emo]=em[t.emo]||[]).push(t)});
+ var ek=Object.keys(em).filter(function(k){return em[k].length>=2}).sort(function(a,b){return wr(em[a])-wr(em[b])})[0];
+ if(ek&&wr(em[ek])<50)add('bad','😡 <b>อารมณ์:</b> เมื่ออารมณ์ "'+EMO[ek]+'" Win Rate เหลือ '+wr(em[ek]).toFixed(0)+'% ('+em[ek].length+' ออเดอร์) → พักก่อนเมื่อรู้สึกแบบนี้');
+ var pr={};L.forEach(function(t){(pr[t.pair]=pr[t.pair]||[]).push(t)});
+ var pk=Object.keys(pr).filter(function(k){return pr[k].length>=2}).sort(function(a,b){return wr(pr[a])-wr(pr[b])})[0];
+ if(pk&&wr(pr[pk])<50)add('','💱 <b>คู่เงินที่อ่อน:</b> '+esc(pk)+' Win Rate '+wr(pr[pk]).toFixed(0)+'% จาก '+pr[pk].length+' ออเดอร์ → ลดขนาดหรือหยุดเทรดคู่นี้ชั่วคราว');
+ var ms={};L.filter(function(t){return t.res=='loss'}).forEach(function(t){CHK.forEach(function(k){if(!t.chk[k[0]])ms[k[1]]=(ms[k[1]]||0)+1})});
+ var mk=Object.keys(ms).sort(function(a,b){return ms[b]-ms[a]})[0];
+ if(mk)add('bad','🔁 <b>ข้อผิดพลาดที่เกิดซ้ำ:</b> "'+mk+'" ถูกข้ามบ่อยที่สุดในออเดอร์ที่ขาดทุน ('+ms[mk]+' ครั้ง) → ตั้งเป็นกฎเหล็กข้อแรก');
+ var big=L.filter(function(t){return t.amt>=2*(L.reduce(function(a,x){return a+x.amt},0)/L.length)});
+ if(big.length&&big.filter(function(t){return t.res=='loss'}).length>=big.length/2)add('bad','💰 <b>ขนาดเงิน:</b> ออเดอร์ที่ลงเงินสูงกว่าปกติ ('+big.length+' ครั้ง) ขาดทุนเป็นส่วนใหญ่ → ระวังการเพิ่มเงินเพื่อแก้มือ');
+ var s=L.slice().sort(function(a,b){return a.ts<b.ts?-1:1}),run=0,mx=0;s.forEach(function(t){run=t.res=='loss'?run+1:0;mx=Math.max(mx,run)});
+ if(mx>=3)add('bad','📉 พบแพ้ติดต่อกัน '+mx+' ไม้ → ตั้งกฎ "แพ้ 2-3 ไม้ติดให้หยุดเทรดวันนั้น"');
+ if(!o.length)add('ok','✅ ยังไม่พบรูปแบบข้อผิดพลาดที่ชัดเจนในช่วงนี้ บันทึกต่อเนื่องเพื่อให้การวิเคราะห์แม่นยำขึ้น');
+ return o.join('')}
+init();render();setInterval(banner,60000);
+</script>
+<style>
+#sosb{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--loss);color:#fff;border-radius:99px;padding:10px 14px;box-shadow:0 3px 10px rgba(0,0,0,.3);font-size:13px}
+#sos2{position:fixed;inset:0;background:rgba(15,20,32,.97);color:#fff;display:none;flex-direction:column;justify-content:center;padding:20px;z-index:60;overflow:auto}
+#sos2 textarea{background:#ffffff22;color:#fff;border-color:#ffffff55}
+.bars{display:flex;gap:8px;align-items:flex-end;height:110px}.bars div{flex:1;text-align:center;font-size:11px}.bars i{display:block;background:var(--acc);border-radius:6px 6px 0 0;margin-bottom:2px}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:2px 0 8px}.bar i{display:block;height:100%;background:var(--acc)}
+.big{font-size:40px;font-weight:800;text-align:center;line-height:1.1}
+.nvr{display:flex;align-items:center;justify-content:space-between;margin:6px 0;text-align:center}
+</style>
+<script>
+CHK.push(['ind','สัญญาณอินดิเคเตอร์ครบตามเงื่อนไขในแผน']);
+var P={ind:[],cond:''},R={},E=[],MSG='นี่เป็นเพียงสมุดบันทึกและระบบประเมินวินัยเท่านั้น ไม่ได้รับประกันกำไร การเทรดมีความเสี่ยงสูงมากครับ ❤️',svT=null;
+sv=function(){try{var s=localStorage;s.setItem('tj_t',JSON.stringify(T));s.setItem('tj_n',JSON.stringify(N));s.setItem('tj_s','1');s.setItem('tj_x',JSON.stringify({P:P,R:R,E:E}))}catch(e){toast('บันทึกไม่ได้ (พื้นที่เต็ม?) ลองลดรูปภาพ')}};
+function svd(){clearTimeout(svT);svT=setTimeout(sv,400)}
+function dkey(d){return iso(d).slice(0,10)}
+function addD(s,n){var d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return dkey(d)}
+function avg(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:0}
+function initX(){var x=ld('tj_x',null);
+ if(x){P=x.P||P;R=x.R||{};E=x.E||[]}else{
+  P={cond:'EMA เรียงตัวตามเทรนด์ + RSI กลับตัวจากโซนสุดโต่ง + ราคาแตะแถบ Bollinger ตรงทิศทาง',ind:[{n:'EMA',p:'50 / 200',u:'ดูเทรนด์หลัก'},{n:'RSI',p:'ระยะเวลา 14',u:'ดูโมเมนตัม'},{n:'Bollinger Bands',p:'20, 2',u:'ดูโซนราคาตึงตัวและจุดกลับตัว'}]};
+  T.forEach(function(t,i){if(t.demo){t.rev=/แก้มือ|ตามตอนข่าว|ฝืน/.test(t.reason);t.ind=P.ind.map(function(q){var ok=t.plan||i%2==0;return{n:q.n,ok:ok,s:ok?'ตรงเงื่อนไข':'ยังไม่ครบ'}})}});
+  [1,2,3,5,6,8,9].forEach(function(n){R[ago(n,0,0).slice(0,10)]='(ตัวอย่าง) ทบทวนแล้ว: รอให้เช็คลิสต์ครบก่อนเข้า'})}
+ T.forEach(function(t){if(t.chk&&t.chk.ind===undefined)t.chk.ind=true});sv()}
+/* ---------- คะแนน ---------- */
+function sc(L,days,rv){if(!L.length)return null;var s=stats(L),pl=L.filter(function(t){return t.plan}),w=days<7?1:7/days,
+ a=Math.round(s.plan/s.n*100),rev=Math.round(L.filter(function(t){return t.rev}).length*w),wp=pl.length?wr(pl):0,rr=s.l?s.rr:(s.w?9:0),rd=Math.round(rv/days*7),
+ it=[a>=90?20:a>=80?16:a>=70?12:a>=60?8:4,rev==0?20:rev<=2?15:rev<=4?10:rev<=6?5:2,!pl.length?4:wp>=60?20:wp>=55?16:wp>=50?12:wp>=45?8:4,rr>=1.5?20:rr>=1.2?16:rr>=1?12:rr>=.7?8:4,rd>=7?20:rd>=5?15:rd>=3?10:rd>=1?5:0];
+ return{it:it,tot:it[0]+it[1]+it[2]+it[3]+it[4],a:a,rev:rev,wp:wp,rr:rr,rd:rd,n:L.length}}
+function lv(t){return t>=90?['💎','ระดับเพชร','#38bdf8']:t>=80?['🥇','ระดับทอง','#f59e0b']:t>=65?['🥈','ระดับเงิน','#94a3b8']:t>=50?['🥉','ระดับทองแดง','#b45309']:['🌱','ระดับเริ่มต้น','#22c55e']}
+function revDays(f,t){return Object.keys(R).filter(function(k){return k>=f&&k<=t&&R[k]&&R[k].trim()}).length}
+function inR(t,f,e){var d=t.ts.slice(0,10);return d>=f&&d<=e}
+function rng(){var o=S.off||0,now=dkey(new Date()),b=[],i;
+ if(S.per=='day'){var d=addD(now,o);for(i=6;i>=0;i--){var x=addD(d,-i);b.push({l:x.slice(8),f:x,t:x,days:1})}return{f:d,t:d,days:1,lab:fd(d+'T00:00'),b:b}}
+ if(S.per=='week'){var m=mon(addD(now,7*o)+'T00:00');for(i=0;i<7;i++){var y=addD(m,i);b.push({l:y.slice(8),f:y,t:y,days:1})}return{f:m,t:addD(m,6),days:7,lab:fd(m+'T00:00')+' – '+fd(addD(m,6)+'T00:00'),b:b}}
+ if(S.per=='month'){var bs=new Date(new Date().getFullYear(),new Date().getMonth()+o,1),f=dkey(bs),t=dkey(new Date(bs.getFullYear(),bs.getMonth()+1,0)),s=f;while(s<=t){var e=addD(mon(s+'T00:00'),6);if(e>t)e=t;b.push({l:s.slice(8),f:s,t:e,days:Math.round((new Date(e+'T00:00')-new Date(s+'T00:00'))/864e5)+1});s=addD(e,1)}
+  return{f:f,t:t,days:Number(t.slice(8)),lab:bs.toLocaleDateString('th-TH',{month:'long',year:'numeric'}),b:b}}
+ var yr=new Date().getFullYear()+o;for(i=1;i<=12;i++){var ms=yr+'-'+p2(i)+'-01',me=dkey(new Date(yr,i,0));b.push({l:String(i),f:ms,t:me,days:Number(me.slice(8))})}
+ return{f:yr+'-01-01',t:yr+'-12-31',days:365,lab:'พ.ศ. '+(yr+543),b:b}}
+function blabel(b){return fd(b.f+'T00:00')+(b.t!=b.f?' – '+fd(b.t+'T00:00'):'')}
+/* ---------- นำทาง ---------- */
+nav=function(){var t=[['news','📅','ข่าว'],['plan','📋','แผน'],['add','✍️','บันทึก'],['hist','📖','ประวัติ'],['week','🗓️','สัปดาห์'],['stat','📊','คะแนน']];document.getElementById('nav').innerHTML=t.map(function(x){return'<button class="'+(S.tab==x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('')};
+render=function(){nav();banner();document.getElementById('app').innerHTML={news:vNews,plan:vPlan,add:vAdd,hist:vHist,week:vWeek,stat:vStat}[S.tab]()+'<div class="warn" style="margin-top:14px">⚠️ '+MSG+'</div>'};
+/* ---------- แผน ---------- */
+function vPlan(){var h='<h2>📋 แผนเทรด</h2><div class="card"><h3>📐 อินดิเคเตอร์ที่ใช้</h3><datalist id="idl"><option>EMA<option>SMA<option>RSI<option>MACD<option>Bollinger Bands<option>Stochastic<option>ATR<option>Support/Resistance</datalist>';
+ P.ind.forEach(function(x,i){h+='<div class="card" style="background:var(--bg)"><label style="margin-top:0">ชื่ออินดิเคเตอร์ (เลือกหรือพิมพ์เอง)</label><input list="idl" value="'+esc(x.n)+'" oninput="P.ind['+i+'].n=this.value;svd()"><label>ตั้งค่าพารามิเตอร์</label><input value="'+esc(x.p)+'" placeholder="เช่น RSI ระยะเวลา 14" oninput="P.ind['+i+'].p=this.value;svd()"><label>ใช้เพื่อทำอะไร</label><input value="'+esc(x.u)+'" placeholder="เช่น ใช้ EMA ดูเทรนด์, ใช้ RSI ดูโมเมนตัม" oninput="P.ind['+i+'].u=this.value;svd()"><button class="sm" style="margin-top:8px;background:var(--lossb);color:var(--loss)" onclick="P.ind.splice('+i+',1);sv();render()">ลบ</button></div>'});
+ h+='<button class="sm" onclick="P.ind.push({n:\'\',p:\'\',u:\'\'});sv();render()">➕ เพิ่มอินดิเคเตอร์</button></div>';
+ h+='<div class="card"><h3>🎯 เงื่อนไขสัญญาณที่ต้องครบก่อนเข้าเทรด</h3><textarea oninput="P.cond=this.value;svd()" placeholder="เช่น EMA เรียงตัวตามเทรนด์ + RSI กลับตัว + ราคาแตะ Bollinger">'+esc(P.cond)+'</textarea><div class="mu">ข้อความนี้จะแสดงในเช็คลิสต์ที่หน้า "บันทึก" และใช้ติ๊กข้อ "สัญญาณอินดิเคเตอร์ครบตามเงื่อนไข"</div></div>';return h}
+var _vAdd=vAdd;vAdd=function(){var h=_vAdd();if(!F.ind||F.ind.length!=P.ind.length)F.ind=P.ind.map(function(x){return{n:x.n,ok:null,s:''}});
+ var s='<div class="card"><h3>📐 สัญญาณอินดิเคเตอร์ตอนเข้าเทรด</h3>'+(P.ind.length?'':'<div class="mu">ยังไม่ได้ตั้งอินดิเคเตอร์ ไปที่แท็บ "แผน"</div>');
+ F.ind.forEach(function(x,i){s+='<div style="border-bottom:1px dashed var(--bd);padding:6px 0"><b>'+esc(x.n)+'</b> <span class="mu">'+esc(P.ind[i].p)+'</span><select onchange="F.ind['+i+'].ok=this.value==\'\'?null:this.value==\'1\'"><option value="">- ไม่ได้ใช้</option><option value="1"'+(x.ok===true?' selected':'')+'>✅ ตรงเงื่อนไข</option><option value="0"'+(x.ok===false?' selected':'')+'>❌ ไม่ตรง</option></select><input placeholder="สัญญาณที่เห็น เช่น RSI 28 ย้อนขึ้น" style="margin-top:6px" value="'+esc(x.s)+'" oninput="F.ind['+i+'].s=this.value"></div>'});
+ s+='<div class="chk"><label><input type="checkbox" '+(F.rev?'checked':'')+' onchange="F.rev=this.checked">⛔ ออเดอร์นี้ใจร้อน / เทรดแก้แค้น / เทรดมากเกินไป</label></div></div>';
+ h=h.replace('<button class="btn" onclick="saveTrade()">',s+'<button class="btn" onclick="saveTrade()">');
+ if(P.cond)h=h.replace('<div id="plan"></div>','<div class="ins" style="margin-top:8px">🎯 เงื่อนไขในแผน: '+esc(P.cond)+'</div><div id="plan"></div>');return h};
+var _st=saveTrade;saveTrade=function(){var ind=F.ind,rev=F.rev,n=T.length;_st();if(T.length>n){var t=T[T.length-1];t.ind=ind;t.rev=!!rev;F.ind=null;F.rev=false;sv()}};
+function indLine(t){var u=(t.ind||[]).filter(function(x){return x.ok===true||x.ok===false});return u.length?'<div class="mu">📐 '+u.map(function(x){return(x.ok?'✅ ':'❌ ')+esc(x.n)+(x.s?': '+esc(x.s):'')}).join(' • ')+'</div>':''}
+/* ---------- สัปดาห์ ---------- */
+function vWeek(){var o=S.wo||0,m=mon(addD(dkey(new Date()),7*o)+'T00:00'),ds=[],th=['จ','อ','พ','พฤ','ศ','ส','อา'],i;for(i=0;i<7;i++)ds.push(addD(m,i));
+ if(!S.wd||ds.indexOf(S.wd)<0)S.wd=ds.indexOf(dkey(new Date()))>=0?dkey(new Date()):ds[0];
+ var L=T.filter(function(t){return inR(t,ds[0],ds[6])}),rv=revDays(ds[0],ds[6]),c=sc(L,7,rv);
+ var h='<h2>🗓️ ภาพรวมรายสัปดาห์</h2><div class="nvr"><button class="sm" onclick="S.wo=(S.wo||0)-1;render()">◀</button><b>'+fd(ds[0]+'T00:00')+' – '+fd(ds[6]+'T00:00')+'</b><button class="sm" onclick="S.wo=Math.min(0,(S.wo||0)+1);render()">▶</button></div>';
+ h+='<div class="card" style="text-align:center">'+(c?'<div class="big">'+c.tot+'<small style="font-size:16px"> / 100</small></div><div>'+lv(c.tot)[0]+' '+lv(c.tot)[1]+'</div>':'<div class="mu">ยังไม่มีออเดอร์ในสัปดาห์นี้</div>')+'<div class="mu">ออเดอร์ '+L.length+' • ทบทวนครบ '+rv+'/7 วัน</div></div>';
+ ds.forEach(function(d,k){var l=L.filter(function(t){return t.ts.slice(0,10)==d}),net=l.reduce(function(a,t){return a+t.pl},0),r=R[d]&&R[d].trim(),dc=sc(l,1,r?1:0);
+  h+='<div class="card" style="cursor:pointer;'+(d==S.wd?'border-color:var(--acc);border-width:2px':'')+'" onclick="S.wd=\''+d+'\';render()"><div class="top" style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b>'+th[k]+' '+d.slice(8)+'/'+d.slice(5,7)+'</b><span class="mu">'+l.length+' ออเดอร์</span>'+(l.length?'<span class="pl '+(net>=0?'pos':'neg')+'" style="font-size:14px">'+money(net)+'</span>':'')+(dc?'<span class="badge b-acc">⭐ '+dc.tot+'</span>':'')+'<span class="badge '+(r?'b-win':'b-news')+'">'+(r?'✅ ทบทวนแล้ว':'⬜ ยังไม่ทบทวน')+'</span></div></div>'});
+ h+='<div class="card"><h3>📝 ทบทวนประจำวัน '+fd(S.wd+'T00:00')+'</h3><textarea id="rvt" placeholder="วันนี้พลาดอะไร ทำอะไรได้ดี พรุ่งนี้จะปรับปรุงอะไร">'+esc(R[S.wd]||'')+'</textarea><button class="btn" onclick="R[S.wd]=document.getElementById(\'rvt\').value;sv();toast(\'บันทึกการทบทวนแล้ว ✔\');render()">บันทึกการทบทวน</button></div>';
+ var es=E.filter(function(e){return e.ts.slice(0,10)>=ds[0]&&e.ts.slice(0,10)<=ds[6]});
+ if(es.length)h+='<div class="card"><h3>⏸️ หยุดเทรดฉุกเฉินสัปดาห์นี้ ('+es.length+' ครั้ง)</h3>'+es.map(function(e){return'<div class="mu">'+fd(e.ts)+' '+ft(e.ts)+' — '+esc(e.r)+'</div>'}).join('')+'</div>';
+ h+='<div class="card"><h3>💾 สำรองข้อมูล</h3><div class="row"><button class="sm" onclick="expData()">⬇️ ส่งออกข้อมูลทั้งหมด</button></div><label>นำเข้าไฟล์สำรอง (จะแทนที่ข้อมูลปัจจุบัน)</label><input type="file" accept=".json,application/json" onchange="impData(this)"></div>';return h}
+function expData(){var name='trading-journal-backup-'+dkey(new Date()),txt=JSON.stringify({v:2,T:T,N:N,P:P,R:R,E:E});
+var C=window.Capacitor,PL=C&&C.Plugins;
+if(C&&C.isNativePlatform&&C.isNativePlatform()&&PL&&PL.Filesystem&&PL.Share){
+PL.Filesystem.writeFile({path:name+'.json',data:txt,directory:'CACHE',encoding:'utf8'}).then(function(r){return PL.Share.share({title:'สำรองข้อมูลสมุดเทรด',url:r.uri,dialogTitle:'บันทึก/ส่งไฟล์สำรอง'})}).then(function(){toast('ส่งออกข้อมูลแล้ว')}).catch(function(e){if(!(e&&/cancel/i.test(String(e.message||e))))toast('ส่งออกไม่สำเร็จ')});return}
+expDataWeb()}
+function expDataWeb(){var b=new Blob([JSON.stringify({v:2,T:T,N:N,P:P,R:R,E:E})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='trading-journal-backup-'+dkey(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();toast('ส่งออกข้อมูลแล้ว')}
+function impData(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!Array.isArray(d.T)||!Array.isArray(d.N))throw 0;T=d.T;N=d.N;if(d.P)P=d.P;R=d.R||{};E=d.E||[];sv();toast('นำเข้าข้อมูลสำเร็จ');render()}catch(e){toast('ไฟล์สำรองไม่ถูกต้อง')}};r.readAsText(f)}
+/* ---------- คะแนน/กราฟ ---------- */
+function rows(c){var NM=['ทำตามแผนเทรด','ไม่ใจร้อน/ไม่แก้แค้น','ชนะเมื่อทำตามแผน','Risk Reward','ทบทวนประจำวัน'],DT=['ตามแผน '+c.a+'%','แก้แค้น '+c.rev+' ครั้ง/สัปดาห์','Win Rate '+c.wp.toFixed(0)+'%','1 : '+c.rr.toFixed(2),'ทบทวน '+c.rd+' วัน/สัปดาห์'],h='';
+ c.it.forEach(function(v,i){h+='<div style="display:flex;justify-content:space-between;font-size:13.5px"><span>ข้อ '+(i+1)+' '+NM[i]+' <span class="mu">('+DT[i]+')</span></span><b>'+v+'/20</b></div><div class="bar"><i style="width:'+v*5+'%"></i></div>'});
+ return h+'<div style="text-align:center;font-weight:700">'+c.it.join(' + ')+' = '+c.tot+' คะแนน</div>'}
+function pie(sg,c){var t=sg.reduce(function(a,x){return a+x.v},0),a=0,g=sg.map(function(x){var d=x.v/t*360,r=x.c+' '+a+'deg '+(a+d)+'deg';a+=d;return r}).join(',');return'<div class="pie" style="background:conic-gradient('+g+')"><div>'+c+'</div></div>'}
+function lineCh(bs){var W=320,H=130,n=bs.length,x=function(i){return n==1?W/2:24+i*(W-40)/(n-1)},y=function(v){return 10+100-v},pt=[];
+ var g='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%"><g stroke="var(--bd)">'+[0,50,100].map(function(v){return'<line x1="22" x2="'+(W-4)+'" y1="'+y(v)+'" y2="'+y(v)+'"/>'}).join('')+'</g><g fill="var(--mu)" font-size="9">'+[0,50,100].map(function(v){return'<text x="0" y="'+(y(v)+3)+'">'+v+'</text>'}).join('')+bs.map(function(q,i){return'<text x="'+x(i)+'" y="124" text-anchor="middle">'+q.b.l+'</text>'}).join('')+'</g>';
+ bs.forEach(function(q,i){if(q.c)pt.push(x(i)+','+y(q.c.tot))});
+ if(pt.length>1)g+='<polyline points="'+pt.join(' ')+'" fill="none" stroke="var(--acc)" stroke-width="2.5"/>';
+ bs.forEach(function(q,i){if(q.c)g+='<circle cx="'+x(i)+'" cy="'+y(q.c.tot)+'" r="'+(S.sel===i?7:4.5)+'" fill="'+lv(q.c.tot)[2]+'" stroke="var(--card)" stroke-width="2"/><circle cx="'+x(i)+'" cy="'+y(q.c.tot)+'" r="14" fill="transparent" onclick="S.sel='+i+';render()"/>'});
+ return g+'</svg>'}
+function summ(bs,c){var v=bs.filter(function(q){return q.c}).map(function(q){return q.c.tot}),m=Math.floor(v.length/2),o=[];
+ if(v.length>=2){var a=avg(v.slice(0,m)),b=avg(v.slice(m));o.push(b-a>=3?'📈 คะแนนเฉลี่ยช่วงหลังเพิ่มขึ้นจาก '+a.toFixed(0)+' เป็น '+b.toFixed(0)+' เยี่ยมมาก!!':a-b>=3?'📉 คะแนนเฉลี่ยช่วงหลังลดลงจาก '+a.toFixed(0)+' เหลือ '+b.toFixed(0)+' ลองกลับมายึดกฎเหล็กของแผนนะ':'➖ คะแนนเฉลี่ยค่อนข้างคงที่ที่ประมาณ '+avg(v).toFixed(0)+' ลองดันข้อที่ได้น้อยที่สุดให้สูงขึ้น')}
+ o.push(c.rev>=3?'⛔ ช่วงนี้ยังมีการเทรดแก้แค้นเกิดขึ้นบ่อย ค่อยๆ ปรับปรุงนะ':c.rev==0?'💪 ไม่มีการเทรดแก้แค้นเลย ยอดเยี่ยม!':'🙂 มีการเทรดใจร้อนบ้างเล็กน้อย พยายามให้เป็น 0 นะ');
+ if(c.rd<5)o.push('📝 ทบทวนประจำวันยังไม่ครบ ลองทบทวนให้ครบทุกวัน');return o.map(function(t){return'<div class="ins">'+t+'</div>'}).join('')}
+function vStat(){var r=rng(),L=T.filter(function(t){return inR(t,r.f,r.t)}),s=stats(L),c=sc(L,r.days,revDays(r.f,r.t)),
+ bs=r.b.map(function(b){var l=T.filter(function(t){return inR(t,b.f,b.t)});return{b:b,l:l,c:sc(l,b.days,revDays(b.f,b.t))}});
+ var h='<h2>📊 คะแนนวินัยและความก้าวหน้า</h2><div class="seg">'+[['day','1 วัน'],['week','1 สัปดาห์'],['month','1 เดือน'],['year','1 ปี']].map(function(x){return'<button class="'+(S.per==x[0]?'on':'')+'" onclick="S.per=\''+x[0]+'\';S.off=0;S.sel=null;render()">'+x[1]+'</button>'}).join('')+'</div><div class="nvr"><button class="sm" onclick="S.off=(S.off||0)-1;S.sel=null;render()">◀</button><b>'+r.lab+'</b><button class="sm" onclick="S.off=Math.min(0,(S.off||0)+1);S.sel=null;render()">▶</button></div>';
+ if(!c)return h+'<div class="card mu">ยังไม่มีออเดอร์ในช่วงนี้</div>'+demoBtn();
+ var l=lv(c.tot);
+ h+='<div class="card"><div class="big">'+c.tot+'<small style="font-size:16px"> / 100</small></div><div style="text-align:center;margin-bottom:10px">'+l[0]+' <b>'+l[1]+'</b></div>'+rows(c)+'</div>';
+ h+='<div class="card"><h3>📈 กราฟเส้นคะแนนรวม <span class="mu">(แตะจุดเพื่อดูรายละเอียด)</span></h3>'+lineCh(bs)+'</div>';
+ var q=S.sel!=null?bs[S.sel]:null,bc=q&&q.c?q.c:c;
+ h+='<div class="card"><h3>📊 คะแนนแต่ละข้อ '+(q&&q.c?'('+blabel(q.b)+')':'(ทั้งช่วง)')+'</h3><div class="bars">'+bc.it.map(function(v,i){return'<div><b>'+v+'</b><i style="height:'+v*4+'px"></i>ข้อ '+(i+1)+'</div>'}).join('')+'</div></div>';
+ var lc={};bs.forEach(function(x){if(x.c){var k=lv(x.c.tot);lc[k[1]]=lc[k[1]]||{v:0,c:k[2],e:k[0]};lc[k[1]].v++}});
+ h+='<div class="grid"><div class="card" style="margin:0"><h3>🏆 อัตราชนะ-แพ้</h3>'+pie([{v:s.w,c:'var(--win)'},{v:s.l,c:'var(--loss)'}],s.wr.toFixed(0)+'%')+'<div class="mu" style="text-align:center">ชนะ '+s.w+' • แพ้ '+s.l+'</div></div><div class="card" style="margin:0"><h3>🎖️ ระดับรางวัล</h3>'+pie(Object.keys(lc).map(function(k){return{v:lc[k].v,c:lc[k].c}}),l[0])+'<div class="mu" style="text-align:center">'+Object.keys(lc).map(function(k){return lc[k].e+lc[k].v}).join(' ')+'</div></div></div>';
+ h+='<h2>💬 สรุปสั้นๆ</h2>'+summ(bs,c);
+ if(q){h+='<div class="card" style="border-color:var(--acc);border-width:2px"><h3>🔎 รายละเอียด '+blabel(q.b)+'</h3>'+(q.c?rows(q.c)+q.l.map(function(t){return'<div class="mu" style="margin-top:4px">'+ft(t.ts)+' '+esc(t.pair)+' '+t.dir+' '+money(t.pl)+(t.plan?' ✅':' 🚫')+(t.rev?' ⛔':'')+'</div>'}).join(''):'<div class="mu">ไม่มีออเดอร์ในช่วงนี้</div>')+'</div>'}
+ h+='<div class="grid" style="margin-top:10px"><div class="kpi"><b>'+s.n+'</b><span>ออเดอร์ทั้งหมด</span></div><div class="kpi"><b class="'+(s.net>=0?'pos':'neg')+'">'+money(s.net)+'</b><span>กำไร/ขาดทุนสุทธิ</span></div><div class="kpi"><b class="pos">'+s.plan+'</b><span>✅ ทำตามแผน</span></div><div class="kpi"><b class="neg">'+(s.n-s.plan)+'</b><span>🚫 ฝ่าฝืนกฎ</span></div></div>';
+ h+='<h2>🔍 วิเคราะห์จุดอ่อน</h2>'+insights(L)+'<div class="mu" style="margin-top:8px">เกณฑ์ข้อ 2 และ 5 คำนวณเป็นค่าต่อสัปดาห์ (7 ครั้งขึ้นไป = 2 คะแนน) ใช้เป็นแนวทางพัฒนาวินัย ไม่ใช่คำแนะนำการลงทุน</div>'+demoBtn();return h}
+var _ins=insights;insights=function(L){return _ins(L)+indIns(L)};
+function indIns(L){var o='',m={};L.forEach(function(t){(t.ind||[]).forEach(function(x){if((x.ok!==true&&x.ok!==false)||!x.n)return;var k=m[x.n]=m[x.n]||{a:[],b:[]};(x.ok?k.a:k.b).push(t)})});
+ Object.keys(m).forEach(function(k){var a=m[k].a,b=m[k].b;if(a.length+b.length<3)return;o+='<div class="ins '+(a.length&&b.length&&wr(a)<wr(b)?'bad':'')+'">📐 <b>'+esc(k)+':</b> สัญญาณตรงเงื่อนไข Win Rate '+(a.length?wr(a).toFixed(0)+'% ('+a.length+' ไม้)':'-')+' • ไม่ตรง '+(b.length?wr(b).toFixed(0)+'% ('+b.length+' ไม้)':'-')+'</div>'});
+ var u=function(t){return(t.ind||[]).filter(function(x){return x.ok===true||x.ok===false})},full=L.filter(function(t){return u(t).length&&u(t).every(function(x){return x.ok})}),part=L.filter(function(t){return u(t).some(function(x){return!x.ok})});
+ if(full.length&&part.length)o+='<div class="ins '+(wr(full)>wr(part)?'ok':'bad')+'">🧩 <b>ชุดอินดิเคเตอร์:</b> เมื่อสัญญาณครบทุกตัว Win Rate '+wr(full).toFixed(0)+'% เทียบกับไม่ครบ '+wr(part).toFixed(0)+'% → '+(wr(full)>wr(part)?'ชุดอินดิเคเตอร์ของคุณทำงานได้ดีเมื่อสัญญาณครบ':'ผลไม่ต่างหรือแย่กว่า ลองทบทวนเงื่อนไขหรือตัวที่ใช้')+'</div>';return o}
+/* ---------- หยุดฉุกเฉิน ---------- */
+var sosT=null;
+function sosOpen(){var s=900,c=document.getElementById('sosc');document.getElementById('sos2').style.display='flex';c.textContent='15:00';clearInterval(sosT);sosT=setInterval(function(){s--;if(s<0){clearInterval(sosT);return}c.textContent=p2(Math.floor(s/60))+':'+p2(s%60)},1000)}
+function sosSave(){var r=document.getElementById('sosr');E.push({ts:iso(new Date()),r:r.value.trim()||'(ไม่ได้ระบุ)'});sv();clearInterval(sosT);r.value='';document.getElementById('sos2').style.display='none';toast('บันทึกแล้ว พักผ่อนก่อนนะครับ 🙏');render()}
+function sosClose(){clearInterval(sosT);document.getElementById('sos2').style.display='none'}
+document.body.insertAdjacentHTML('beforeend','<button id="sosb" onclick="sosOpen()">⏸️ หยุดเทรดฉุกเฉิน</button><div id="sos2"><div style="max-width:520px;margin:0 auto;width:100%"><h2 style="font-size:22px">⏸️ หยุดเซสชันเทรดตอนนี้</h2><p>อารมณ์เริ่มร้อนแล้วใช่ไหม ทำตามนี้ก่อนนะครับ</p><p>1️⃣ ปิดหน้าจอกราฟ / แอป IQ Option<br>2️⃣ หายใจเข้าลึกๆ ช้าๆ 5 รอบ<br>3️⃣ ลุกขึ้นไปพัก ดื่มน้ำ อย่างน้อย 15 นาที</p><div class="big" id="sosc">15:00</div><label style="color:#fff">บันทึกสาเหตุที่ต้องหยุด</label><textarea id="sosr" placeholder="เช่น แพ้ติดกัน 3 ไม้ อยากเอาคืน"></textarea><button class="btn" onclick="sosSave()">บันทึกและหยุดเทรด</button><button class="btn" style="background:#ffffff22" onclick="sosClose()">ปิด</button><p style="font-size:12.5px;margin-top:14px">⚠️ '+MSG+'</p></div></div>');
+S.per='week';initX();render();
+</script>
+<script>
+(function(){var dp=null;
+window.instClick=function(){if(dp){dp.prompt();dp=null}else{var e=document.getElementById('insth');e.style.display=e.style.display=='none'?'block':'none'}};
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+try{if(window.Capacitor||window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('inst').style.display='none'}catch(e){}
+try{if('serviceWorker' in navigator&&!window.Capacitor&&/^https?:$/.test(location.protocol))window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}catch(e){}
+try{function icon(n){var c=document.createElement('canvas');c.width=c.height=n;var x=c.getContext('2d'),g=x.createLinearGradient(0,0,n,n);g.addColorStop(0,'#1e3a8a');g.addColorStop(1,'#7c3aed');x.fillStyle=g;x.fillRect(0,0,n,n);x.font=Math.round(n*.55)+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('📒',n/2,n*.53);return c.toDataURL('image/png')}
+var a=icon(192),b=icon(512),h=document.head;
+[['apple-touch-icon',a],['icon',a]].forEach(function(r){var l=document.createElement('link');l.rel=r[0];l.href=r[1];h.appendChild(l)});
+var m={name:'สมุดเทรด IQ Option',short_name:'สมุดเทรด',lang:'th',display:'standalone',orientation:'portrait',background_color:'#1e3a8a',theme_color:'#1e3a8a',start_url:location.href.split('#')[0],icons:[{src:a,sizes:'192x192',type:'image/png',purpose:'any'},{src:b,sizes:'512x512',type:'image/png',purpose:'any'}]};
+}catch(e){}})();
+</script>
+</body>
+</html>
